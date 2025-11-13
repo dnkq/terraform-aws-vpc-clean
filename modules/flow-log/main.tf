@@ -1,7 +1,6 @@
 data "aws_region" "current" {
   count = var.create && var.log_destination_type != "s3" ? 1 : 0
 
-  region = var.region
 }
 
 data "aws_caller_identity" "current" {
@@ -29,7 +28,6 @@ locals {
 resource "aws_flow_log" "this" {
   count = var.create ? 1 : 0
 
-  region = var.region
 
   deliver_cross_account_role = var.deliver_cross_account_role
 
@@ -83,7 +81,6 @@ locals {
 resource "aws_cloudwatch_log_group" "this" {
   count = local.create_cloudwatch_log_group ? 1 : 0
 
-  region = var.region
 
   name              = var.cloudwatch_log_group_use_name_prefix ? null : local.cloudwatch_log_group_name
   name_prefix       = var.cloudwatch_log_group_use_name_prefix ? "${local.cloudwatch_log_group_name}-" : null
